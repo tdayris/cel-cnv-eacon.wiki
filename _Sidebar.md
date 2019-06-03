@@ -8,3 +8,7 @@
   * [General configuration](https://github.com/tdayris/cel-cnv-eacon/wiki/Configuration#the-general-config-file-yaml)
   * [Design](https://github.com/tdayris/cel-cnv-eacon/wiki/Configuration#the-design-file)
   * [Cold Storage](https://github.com/tdayris/cel-cnv-eacon/wiki/Configuration#cold-storage)
+* [Usage](https://github.com/tdayris/cel-cnv-eacon/wiki/Usage)
+  * [Local](https://github.com/tdayris/cel-cnv-eacon/wiki/Usage#local-usage)
+  * [PBS Torque](https://github.com/tdayris/cel-cnv-eacon/wiki/Usage#pbs-torque)
+  * [Slurm](https://github.com/tdayris/cel-cnv-eacon/wiki/Usage#slurm)

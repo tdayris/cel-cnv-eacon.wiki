@@ -4,3 +4,7 @@
   * [Workflow](https://github.com/tdayris/cel-cnv-eacon/wiki/Installation#clone-this-workflow)
   * [Conda](https://github.com/tdayris/cel-cnv-eacon/wiki/Installation#install-conda)
   * [Snakemake](https://github.com/tdayris/cel-cnv-eacon/wiki/Installation#install-snakemake-and-eacon-regular-pre-requisites-within-conda)
+* [Configurations](https://github.com/tdayris/cel-cnv-eacon/wiki/Configuration)
+  * [General configuration](https://github.com/tdayris/cel-cnv-eacon/wiki/Configuration#the-general-config-file-yaml)
+  * [Design](https://github.com/tdayris/cel-cnv-eacon/wiki/Configuration#the-design-file)
+  * [Cold Storage](https://github.com/tdayris/cel-cnv-eacon/wiki/Configuration#cold-storage)

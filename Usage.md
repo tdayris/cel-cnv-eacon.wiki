@@ -24,11 +24,17 @@ snakemake --configfile config.yaml --report
 
 In addition to the previous arguments, one might want to use this pipeline on a PBS Torque cluster. 
 
+This command remains untested.
+
 ```sh
 snakemake --configfile /path/to/config.yaml --report --reason --printshellcmds --cluster " qsub -m e -M your.mail@gustaveroussy.fr -l pcput=00:{resources.time_min}:00,nodes=1:ppn={threads},mem={resources.mem_mb}mb -q shortq -j oe -V -S /bin/bash " --jobname "{rulename}.snakejob.{jobid}"
 ```
 
 # Slurm
+
+In addition to the previous arguments, one might want to use this pipeline on a Slurm cluster. 
+
+This command remains untested.
 
 ```sh
 snakemake --configfile /path/to/config.yaml --report --reason --printshellcmds --cluster " sbatch --mail-type=END,FAIL --mail-user=your.mail@provider.com --ntasks=1 --mem={resources.mem_mb}m --time=00:{resources.time_min}:00 --cpus-per-task={threads}" --jobname "{rulename}.snakejob.{jobid}"

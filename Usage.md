@@ -1,41 +1,16 @@
-# Local usage
+# Flamingo automatic launcher
 
-At this point, if you have [EaCoN](https://github.com/gustaveroussy/EaCoN) installed, then you can run the pipeline. Be sure to have the corresponding versions (see [pipeline description]() for more information) of the tools and software.
+On GR's computing cluster, you can use the `run.sh` script:
 
-Here is your command line:
+*   Step 1: Go to the folder containing your CEL files
+*   Step 2: `bash -i /mnt/beegfs/pipelines/cel-cnv-eacon/pipeline/cel-cnv-eacon/run.sh`
 
-```sh
-snakemake --configfile /path/to/config.yaml
-```
+# Manual steps
 
-I won't detail more of the Snakemake possibilities, please see [their documentation](https://snakemake.readthedocs.io/en/stable/executable.html). However, many users like the following:
+*   Activate environment: `conda activate r-eacon`
+*   Prepare cold storage mounting points: `python3 prepare_cold_storage.py ...`
+*   Prepare design file: `python3 prepare_design.py -r ${PWD}`
+*   Prepare config file: `python3 prepare_config.py -r ${PWD} --ldb /path/to/ldb ...`
+*   Run Snakemake: `snakemake -s Snakefile --configfile config.yaml --profile .igr/profile/slurm ...`
 
-```sh
-snakemake --configfile /path/to/config.yaml --report --reason --printshellcmds
-```
-
-Finally, an optional report can be built through the pipeline. This report will be detailed in the [report section]() of this wiki.
-
-```sh
-snakemake --configfile config.yaml --report
-```
-
-# PBS Torque
-
-In addition to the previous arguments, one might want to use this pipeline on a PBS Torque cluster. 
-
-This command remains untested.
-
-```sh
-snakemake --configfile /path/to/config.yaml --report --reason --printshellcmds --cluster " qsub -m e -M your.mail@gustaveroussy.fr -l pcput=00:{resources.time_min}:00,nodes=1:ppn={threads},mem={resources.mem_mb}mb -q shortq -j oe -V -S /bin/bash " --jobname "{rulename}.snakejob.{jobid}"
-```
-
-# Slurm
-
-In addition to the previous arguments, one might want to use this pipeline on a Slurm cluster. 
-
-This command remains untested.
-
-```sh
-snakemake --configfile /path/to/config.yaml --report --reason --printshellcmds --cluster " sbatch --mail-type=END,FAIL --mail-user=your.mail@provider.com --ntasks=1 --mem={resources.mem_mb}m --time=00:{resources.time_min}:00 --cpus-per-task={threads}" --jobname "{rulename}.snakejob.{jobid}"
-```
+Every single python script has its own documentation, use `--help/-h` to read it.
